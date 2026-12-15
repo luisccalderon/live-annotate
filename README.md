@@ -67,7 +67,7 @@ Stop with `Ctrl+C`.
 - The panel lists the queued notes with their id, tool, selector and time.
   Numbered pins mark each note on the page; hover a pin to highlight its target.
 - **Copiar JSON** copies every note. **Recargar** re-reads them from the server.
-  **Borrar todas** empties the list after a confirmation.
+  **Eliminar todas** empties the list after a confirmation.
 - If saving to the server fails, the note is copied to the clipboard and a
   **Descargar JSON** button is offered so nothing is lost.
 
@@ -128,7 +128,7 @@ scroll offset), so notes survive scrolling.
    # → {"cleared": true}
    ```
 
-   Or press **Borrar todas** in the overlay.
+   Or press **Eliminar todas** in the overlay.
 
 ## HTTP API
 

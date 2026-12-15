@@ -194,7 +194,7 @@
     "    </svg>",
     "  </div>",
     '  <div class="ma-highlight" aria-hidden="true"><span class="ma-highlight__label"></span></div>',
-    '  <button type="button" class="ma-toggle" aria-label="Activar modo anotación" title="Activar modo anotación (Alt+A)">Anotar</button>',
+    '  <button type="button" class="ma-toggle" aria-label="Activar el modo de anotación" title="Activar el modo de anotación (Alt+A)">Anotar</button>',
     '  <div class="ma-panel" hidden>',
     '    <div class="ma-panel__head"><strong>Anotaciones</strong><span class="ma-count">0</span></div>',
     '    <div class="ma-tools" role="group" aria-label="Herramientas de anotación">',
@@ -202,23 +202,23 @@
     '      <button type="button" class="ma-tool" data-tool="box" aria-label="Herramienta caja" title="Dibujar un rectángulo" aria-pressed="false">Caja</button>',
     '      <button type="button" class="ma-tool" data-tool="arrow" aria-label="Herramienta flecha" title="Dibujar una flecha" aria-pressed="false">Flecha</button>',
     "    </div>",
-    '    <p class="ma-hint">Haz clic en un elemento.</p>',
+    '    <p class="ma-hint">Seleccione un elemento.</p>',
     '    <div class="ma-list" role="list"></div>',
     '    <div class="ma-actions">',
     '      <button type="button" data-action="copy" aria-label="Copiar JSON de las anotaciones" title="Copiar todas las anotaciones como JSON">Copiar JSON</button>',
     '      <button type="button" data-action="reload" aria-label="Recargar anotaciones" title="Recargar las anotaciones desde el servidor">Recargar</button>',
-    '      <button type="button" data-action="clear" class="ma-danger" aria-label="Borrar todas las anotaciones" title="Borrar todas las anotaciones">Borrar todas</button>',
+    '      <button type="button" data-action="clear" class="ma-danger" aria-label="Eliminar todas las anotaciones" title="Eliminar todas las anotaciones">Eliminar todas</button>',
     "    </div>",
     '    <div class="ma-warn" hidden>',
-    "      <p>No se pudo guardar en el servidor. La nota se copió al portapapeles.</p>",
+    "      <p>No fue posible guardar la anotación en el servidor. Se copió al portapapeles.</p>",
     '      <button type="button" data-action="download" aria-label="Descargar anotaciones como JSON" title="Descargar las anotaciones como JSON">Descargar JSON</button>',
     "    </div>",
     "  </div>",
     '  <div class="ma-form" hidden role="dialog" aria-label="Nueva anotación">',
-    '    <div class="ma-form__head"><span class="ma-form__tool">Elemento</span><button type="button" class="ma-form__close" data-action="cancel" aria-label="Cancelar anotación" title="Cancelar (Esc)">&times;</button></div>',
+    '    <div class="ma-form__head"><span class="ma-form__tool">Elemento</span><button type="button" class="ma-form__close" data-action="cancel" aria-label="Cancelar la anotación" title="Cancelar (Esc)">&times;</button></div>',
     '    <div class="ma-form__target"></div>',
-    '    <textarea class="ma-form__text" rows="3" placeholder="Escribe la instrucción…" aria-label="Instrucción de la anotación"></textarea>',
-    '    <div class="ma-form__foot"><span class="ma-form__hint">Enter guarda · Esc cancela</span><button type="button" class="ma-btn ma-btn--primary" data-action="save" aria-label="Guardar anotación" title="Guardar (Enter)">Guardar</button></div>',
+    '    <textarea class="ma-form__text" rows="3" placeholder="Escriba una instrucción…" aria-label="Instrucción de la anotación"></textarea>',
+    '    <div class="ma-form__foot"><span class="ma-form__hint">Enter: guardar · Esc: cancelar</span><button type="button" class="ma-btn ma-btn--primary" data-action="save" aria-label="Guardar la anotación" title="Guardar (Enter)">Guardar</button></div>',
     "  </div>",
     '  <div class="ma-toast" role="status" aria-live="polite" hidden></div>',
     "</div>"
@@ -373,7 +373,7 @@
         Math.round(note.rect.h || 0)
       );
     }
-    return "Sin objetivo";
+    return "Sin elemento de destino";
   }
 
   function noteTime(note) {
@@ -735,8 +735,8 @@
       if (refs.warn) refs.warn.hidden = false;
       toast(
         ok
-          ? "No se pudo guardar. La nota se copió al portapapeles."
-          : "No se pudo guardar. Descarga el JSON para no perder la nota.",
+          ? "No fue posible guardar la anotación. Se copió al portapapeles."
+          : "No fue posible guardar la anotación. Descargue el JSON para conservarla.",
         true
       );
     });
@@ -748,7 +748,7 @@
     if (!text) {
       refs.formText.classList.add("is-invalid");
       refs.formText.focus();
-      toast("Escribe una instrucción antes de guardar.", true);
+      toast("Escriba una instrucción antes de guardar.", true);
       return;
     }
     var note = Object.assign({}, STATE.draft, {
@@ -770,7 +770,7 @@
       STATE.notes.push(saved);
       closeForm();
       renderNotes();
-      toast("Nota guardada");
+      toast("Anotación guardada.");
     } catch (error) {
       handleSaveFailure(note);
       closeForm();
@@ -792,7 +792,7 @@
   }
 
   async function clearNotes() {
-    if (!window.confirm("¿Borrar todas las anotaciones guardadas?")) return;
+    if (!window.confirm("¿Desea eliminar todas las anotaciones guardadas?")) return;
     try {
       var response = await fetch("/_annotate/notes/clear", {
         method: "POST",
@@ -802,9 +802,9 @@
       STATE.notes = [];
       STATE.failed = [];
       renderNotes();
-      toast("Anotaciones borradas");
+      toast("Anotaciones eliminadas.");
     } catch (error) {
-      toast("No se pudieron borrar las anotaciones.", true);
+      toast("No fue posible eliminar las anotaciones.", true);
     }
   }
 
@@ -816,7 +816,7 @@
     if (!STATE.notes.length) {
       var empty = document.createElement("div");
       empty.className = "ma-empty";
-      empty.textContent = "Todavía no hay anotaciones.";
+      empty.textContent = "No hay anotaciones registradas.";
       refs.list.appendChild(empty);
     } else {
       STATE.notes.forEach(function (note, index) {
@@ -899,7 +899,7 @@
       pin.dataset.index = String(index);
       pin.setAttribute(
         "aria-label",
-        "Nota " + (index + 1) + ": " + (note.note || "")
+        "Anotación " + (index + 1) + ": " + (note.note || "")
       );
       pin.title = (note.note || "") + (note.selector ? "\n" + note.selector : "");
       refs.pins.appendChild(pin);
@@ -920,10 +920,10 @@
     if (refs.hint) {
       refs.hint.textContent =
         tool === "select"
-          ? "Haz clic en un elemento."
+          ? "Seleccione un elemento."
           : tool === "box"
-            ? "Arrastra para dibujar un rectángulo."
-            : "Arrastra para dibujar una flecha.";
+            ? "Arrastre para dibujar un rectángulo."
+            : "Arrastre para dibujar una flecha.";
     }
     cancelDrawing();
     if (tool !== "select") clearHighlight();
@@ -935,7 +935,7 @@
       refs.toggle.textContent = STATE.active ? "Cerrar" : "Anotar";
       refs.toggle.setAttribute(
         "aria-label",
-        STATE.active ? "Desactivar modo anotación" : "Activar modo anotación"
+        STATE.active ? "Desactivar el modo de anotación" : "Activar el modo de anotación"
       );
       refs.toggle.setAttribute("aria-pressed", STATE.active ? "true" : "false");
     }
@@ -1074,7 +1074,7 @@
       var action = actionButton.dataset.action;
       if (action === "copy") {
         copyText(JSON.stringify(STATE.notes, null, 2)).then(function (ok) {
-          toast(ok ? "JSON copiado al portapapeles." : "No se pudo copiar.", !ok);
+          toast(ok ? "JSON copiado al portapapeles." : "No fue posible copiar el JSON.", !ok);
         });
       } else if (action === "reload") {
         loadNotes().then(function () {
